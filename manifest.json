@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "gemini-media",
   "display_name": "Gemini Media (Nano Banana 3 + Omni)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Bilder und Videos mit der eigenen Google-Gemini-API direkt aus Claude erzeugen.",
   "author": { "name": "gemini-media-mcp" },
   "license": "MIT",

@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -7,10 +8,19 @@ import { preview, readMedia, resolvePath, safeName, save } from './files.js';
 import { GeminiClient, readOutput } from './gemini.js';
 import { Jobs } from './jobs.js';
 
+// The installer for Codex & co. stores the settings in config.json next to the server.
+const stored = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(path.dirname(process.argv[1]), 'config.json'), 'utf8'));
+  } catch {
+    return {};
+  }
+})();
+
 // Claude Desktop leaves "${user_config.x}" in place when an optional field is empty.
 const env = (name) => {
   const v = process.env[name]?.trim();
-  return v && !v.startsWith('${') ? v : undefined;
+  return v && !v.startsWith('${') ? v : stored[name];
 };
 
 const API_KEY = env('GEMINI_API_KEY');
@@ -83,13 +93,13 @@ function report(job) {
 
 async function runJob(kind, label, run) {
   if (!API_KEY) {
-    return say('No Gemini API key configured. Set it in the extension settings, or as GEMINI_API_KEY.', true);
+    return say('No Gemini API key configured. Set it in the extension settings, with the installer (--key), or as GEMINI_API_KEY.', true);
   }
   return report(await jobs.wait(jobs.start(kind, label, run), WAIT_MS));
 }
 
 const server = new McpServer(
-  { name: 'gemini-media', version: '1.0.0' },
+  { name: 'gemini-media', version: '1.1.0' },
   {
     instructions:
       'Generates and edits images (Nano Banana 3) and videos (Gemini Omni) with the user\'s own paid Gemini API key. ' +

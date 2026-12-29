@@ -131,7 +131,7 @@ export class GeminiClient {
         'x-goog-upload-header-content-length': String(bytes.length),
         'x-goog-upload-header-content-type': mimeType,
       },
-      body: Buffer.from(JSON.stringify({ file: { display_name: 'claude-upload' } })),
+      body: Buffer.from(JSON.stringify({ file: { display_name: 'gemini-media' } })),
     });
     const uploadUrl = start.headers['x-goog-upload-url'];
     if (!uploadUrl) throw new GeminiError('Gemini returned no upload URL');

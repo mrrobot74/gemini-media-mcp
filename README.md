@@ -1,6 +1,6 @@
-# Gemini Media für Claude
+# Gemini Media für Claude, Codex, Antigravity, Hermes und OpenCode
 
-Lokaler MCP-Server, mit dem Claude über deinen eigenen Gemini-API-Schlüssel Bilder
+Lokaler MCP-Server, mit dem dein KI-Programm über deinen eigenen Gemini-API-Schlüssel Bilder
 (Nano Banana 3) und Videos (Gemini Omni 1.2 Flash) erzeugt. Läuft unter Windows und Linux.
 
 ## Voraussetzung
@@ -25,6 +25,52 @@ claude mcp add gemini-media --scope user --env GEMINI_API_KEY=DEIN_SCHLUESSEL --
 ```
 
 Der Schlüssel steht danach im Klartext in der Konfiguration von Claude Code.
+
+## Installation in Codex, Antigravity, Hermes und OpenCode
+
+Benötigt [Node.js](https://nodejs.org) ab Version 20. Funktioniert unter Windows und Linux gleich.
+
+1. Dieses Repository herunterladen (**Code → Download ZIP**) und entpacken, oder klonen.
+2. Im Ordner des Repositorys ein Terminal öffnen und den Installer für dein Programm starten:
+
+```bash
+node dist/install.cjs codex
+```
+
+```bash
+node dist/install.cjs antigravity
+```
+
+```bash
+node dist/install.cjs hermes
+```
+
+```bash
+node dist/install.cjs opencode
+```
+
+Mehrere Namen auf einmal gehen auch, `all` richtet alle vier ein.
+
+3. Beim ersten Mal den Gemini-Schlüssel eingeben (die Eingabe bleibt unsichtbar) und das Programm neu starten.
+
+Der Installer ergänzt nur den Eintrag `gemini-media` und lässt andere Einstellungen stehen. Vor der ersten
+Änderung legt er eine Sicherung mit der Endung `.vor-gemini-media` an.
+
+| Programm | Geänderte Datei | Prüfen |
+| --- | --- | --- |
+| Codex | `~/.codex/config.toml` | `codex mcp list` |
+| Antigravity | `~/.gemini/config/mcp_config.json` | MCP-Servers-Ansicht in den Einstellungen |
+| Hermes | `~/.hermes/config.yaml`, Windows: `%LOCALAPPDATA%\hermes\config.yaml` | `hermes mcp test gemini-media` |
+| OpenCode | `~/.config/opencode/opencode.json` oder `.jsonc` | `opencode mcp list` |
+
+`~` ist dein Benutzerordner, unter Windows `%USERPROFILE%`. Server und Schlüssel liegen einmalig in
+`~/.gemini-media`. Der Schlüssel steht dort im Klartext in `config.json`, unter Linux nur für dich lesbar.
+Dort lassen sich auch die unten genannten Umgebungsvariablen eintragen.
+
+- **Schlüssel ändern:** `--key` anhängen
+- **Entfernen:** `--uninstall` anhängen
+- **Aktualisieren, oder nachdem Node.js an einen anderen Ort installiert wurde:** Installer erneut starten
+- **Ältere Antigravity-Versionen** lesen `~/.gemini/antigravity/mcp_config.json`. Dann den Eintrag dorthin kopieren.
 
 ## Benutzung
 
@@ -58,7 +104,7 @@ Ungefähre Preise, Stand Dezember 2026. Maßgeblich ist [Googles Preisliste](htt
 
 - Eigene (hochgeladene) Videos lassen sich im EWR, in der Schweiz und in Großbritannien laut Google
   nicht bearbeiten oder verlängern. Mit Gemini erzeugte Videos schon.
-- Wird Claude während einer Generierung beendet, geht das Ergebnis verloren, kann aber trotzdem
+- Wird das Programm während einer Generierung beendet, geht das Ergebnis verloren, kann aber trotzdem
   berechnet werden.
 - claude.ai im Browser und die Mobil-App können lokale MCP-Server nicht nutzen.
 - Referenzdateien werden zu Google hochgeladen. Der Server akzeptiert nur echte Bild- und Videodateien.

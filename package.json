@@ -1,6 +1,6 @@
 {
   "name": "gemini-media-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP server for image and video generation with Google Gemini (Nano Banana 3, Omni Flash)",
   "type": "module",
   "private": true,
@@ -9,9 +9,9 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "esbuild src/index.js --bundle --platform=node --target=node20 --format=cjs --outfile=dist/server/index.cjs",
+    "build": "esbuild src/index.js --bundle --platform=node --target=node20 --format=cjs --main-fields=module,main --outfile=dist/server/index.cjs && esbuild src/install.js --bundle --platform=node --target=node20 --format=cjs --main-fields=module,main --outfile=dist/install.cjs",
     "test": "npm run build && node --test test/*.test.js",
-    "pack": "npm run build && node -e \"fs.copyFileSync('manifest.json','dist/manifest.json')\" && mcpb validate dist/manifest.json && mcpb pack dist gemini-media.mcpb"
+    "pack": "npm run build && node -e \"fs.cpSync('dist/server','build/server',{recursive:true});fs.copyFileSync('manifest.json','build/manifest.json')\" && mcpb validate build/manifest.json && mcpb pack build gemini-media.mcpb"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
@@ -21,6 +21,8 @@
   },
   "devDependencies": {
     "@anthropic-ai/mcpb": "^2.1.2",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "jsonc-parser": "^3.3.1",
+    "yaml": "^2.9.1"
   }
 }

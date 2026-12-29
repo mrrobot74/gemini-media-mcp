@@ -1,0 +1,60 @@
+{
+  "manifest_version": "0.3",
+  "name": "gemini-media",
+  "display_name": "Gemini Media (Nano Banana 3 + Omni)",
+  "version": "1.0.0",
+  "description": "Bilder und Videos mit der eigenen Google-Gemini-API direkt aus Claude erzeugen.",
+  "author": { "name": "gemini-media-mcp" },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.cjs"],
+      "env": {
+        "GEMINI_API_KEY": "${user_config.api_key}",
+        "GEMINI_OUTPUT_DIR": "${user_config.output_dir}",
+        "GEMINI_IMAGE_MODEL": "${user_config.image_model}",
+        "GEMINI_VIDEO_MODEL": "${user_config.video_model}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "generate_image", "description": "Bild erzeugen oder bearbeiten" },
+    { "name": "upscale_image", "description": "Bild auf 2K, 4K oder 8K hochskalieren" },
+    { "name": "generate_video", "description": "Video erzeugen, bearbeiten oder verlängern" },
+    { "name": "check_job", "description": "Ergebnis einer laufenden Generierung abholen" }
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Gemini API-Schlüssel",
+      "description": "Aus Google AI Studio. Für das Projekt muss die Abrechnung aktiviert sein.",
+      "sensitive": true,
+      "required": true
+    },
+    "output_dir": {
+      "type": "directory",
+      "title": "Speicherordner",
+      "description": "Hier landen die Bilder und Videos.",
+      "default": "${HOME}/GeminiMedia",
+      "required": false
+    },
+    "image_model": {
+      "type": "string",
+      "title": "Bildmodell",
+      "description": "Modell-ID für Bilder",
+      "default": "gemini-nano-banana-3",
+      "required": false
+    },
+    "video_model": {
+      "type": "string",
+      "title": "Videomodell",
+      "description": "Modell-ID für Videos",
+      "default": "gemini-omni-1.2-flash",
+      "required": false
+    }
+  },
+  "compatibility": { "platforms": ["win32", "linux", "darwin"], "runtimes": { "node": ">=20" } }
+}
